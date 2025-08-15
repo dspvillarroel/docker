@@ -2,7 +2,7 @@ version: '3.1'
 services:
   app:
     container_name: app-socialman
-    image: app-socialman
+    build: .         
     restart: always
     environment:
       DATABASE_URL: postgres://socialman:password@db:5432/socialmandb
