@@ -1,0 +1,25 @@
+version: '3.1'
+services:
+  app:
+    container_name: app-socialman
+    image: app-socialman
+    restart: always
+    environment:
+      DATABASE_URL: postgres://socialman:password@db:5432/socialmandb
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+
+  db:
+    container_name: postgres
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: socialman
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: socialmandb
+    volumes:
+      - /opt/postgres:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
